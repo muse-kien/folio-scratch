@@ -1,0 +1,365 @@
+/* folio-scratch — styles.css
+ * Astryx tokens (spec §9): quiet archival writing desk.
+ * Iridescent accent is used in exactly two places: the 2px rail on the
+ * selected sidebar note, and the border of the active view-mode toggle.
+ */
+:root {
+  --bg-canvas: #f8f8f6;
+  --bg-surface: #ffffff;
+  --text-primary: #161615;
+  --text-secondary: #6c6b65;
+  --border-subtle: #e5e4df;
+  --bg-code: #f2f1ec;
+  --accent-rail: linear-gradient(180deg, #a5b4fc, #d8b4fe, #fbcfe8);
+  --danger: #b3261e;
+  --radius: 8px;
+  --rail-width: 240px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Note rail (left, 240px) ---------- */
+#rail {
+  width: var(--rail-width);
+  flex: 0 0 var(--rail-width);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#app.rail-collapsed #rail { display: none; }
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 8px;
+}
+
+.rail-head h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+#search {
+  margin: 0 16px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  outline: none;
+}
+
+#search:focus { border-color: #a5b4fc; }
+
+#note-list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px 16px;
+}
+
+.note-item {
+  position: relative;
+  padding: 8px 12px 8px 14px;
+  margin: 0 0 4px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.note-item:hover { background: var(--bg-canvas); }
+
+.note-item.active {
+  background: var(--bg-canvas);
+  border-color: var(--border-subtle);
+  font-weight: 500;
+}
+
+/* The single iridescent use in the sidebar: selected-note rail. */
+.note-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent-rail);
+}
+
+.note-item .note-title {
+  display: block;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-item .note-meta {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-item .note-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.note-item:hover .note-delete { display: block; }
+.note-item .note-delete:hover { color: var(--danger); background: var(--bg-code); }
+
+.rail-empty {
+  padding: 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---------- Main column ---------- */
+#main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* PageHeader: editable title + Export CTA */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#note-title {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  outline: none;
+}
+
+#note-title:focus, #note-title:hover { border-color: var(--border-subtle); background: var(--bg-canvas); }
+
+/* ControlBar: formatting buttons + view switcher */
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--bg-canvas); }
+.btn:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 1px; }
+.btn.primary { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+.btn.primary:hover { background: #000; }
+.btn.icon { padding: 6px 9px; min-width: 32px; }
+
+.view-switcher {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.view-switcher .btn { border: 1px solid transparent; }
+
+.view-switcher .btn.active {
+  border: 1px solid transparent;
+  border-image: var(--accent-rail) 1;
+  background: var(--bg-canvas);
+}
+
+/* Split editor / preview canvas */
+#canvas {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#editor-pane, #preview-pane {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#editor-pane { border-right: 1px solid var(--border-subtle); }
+
+#canvas.mode-write #preview-pane { display: none; }
+#canvas.mode-preview #editor-pane { display: none; }
+
+#editor {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  padding: 24px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+#preview {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+  background: var(--bg-surface);
+}
+
+#preview h1, #preview h2, #preview h3 { font-weight: 600; line-height: 1.3; }
+#preview h1 { font-size: 24px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+#preview h2 { font-size: 20px; }
+#preview h3 { font-size: 16px; }
+#preview p { margin: 0 0 12px; }
+#preview a { color: #4f46e5; }
+#preview code {
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+#preview pre {
+  background: var(--bg-code);
+  padding: 16px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+#preview pre code { background: transparent; padding: 0; }
+#preview blockquote {
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+#preview hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 24px 0; }
+#preview ul, #preview ol { padding-left: 24px; }
+#preview li { margin-bottom: 4px; }
+
+.pane-empty {
+  color: var(--text-secondary);
+  padding: 24px;
+}
+
+/* Status bar: 32px */
+#statusbar {
+  height: 32px;
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#statusbar .saved { margin-left: auto; }
+
+/* Undo toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: var(--text-primary);
+  color: #fff;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  z-index: 10;
+}
+
+#toast.show { display: flex; }
+
+#toast button {
+  border: 0;
+  background: #fff;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  #rail { position: absolute; z-index: 5; height: 100%; box-shadow: 0 0 24px rgba(0, 0, 0, 0.12); }
+  .page-header, .control-bar { padding-left: 16px; padding-right: 16px; }
+  #editor, #preview { padding: 16px; }
+}

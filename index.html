@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>folio-scratch — Markdown scratchpad</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="rail" aria-label="Notes">
+    <div class="rail-head">
+      <h1>Notes</h1>
+      <button class="btn icon" id="toggle-rail" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
+      <button class="btn icon" id="new-note" title="New note" aria-label="New note">+</button>
+    </div>
+    <input id="search" type="search" placeholder="Search notes…" aria-label="Search notes">
+    <ul id="note-list"></ul>
+    <p class="rail-empty" id="rail-empty" hidden>No notes match.</p>
+  </aside>
+
+  <div id="main">
+    <header class="page-header">
+      <button class="btn icon" id="show-rail" title="Show sidebar" aria-label="Show sidebar" hidden>›</button>
+      <input id="note-title" type="text" placeholder="Untitled note" aria-label="Note title" autocomplete="off">
+      <button class="btn primary" id="export-md">Export .md</button>
+    </header>
+
+    <div class="control-bar" role="toolbar" aria-label="Formatting">
+      <button class="btn" id="fmt-bold" title="Bold (Ctrl/Cmd+B)"><strong>B</strong></button>
+      <button class="btn" id="fmt-italic" title="Italic (Ctrl/Cmd+I)"><em>I</em></button>
+      <button class="btn" id="fmt-code" title="Inline code">Code</button>
+      <button class="btn" id="fmt-link" title="Link (Ctrl/Cmd+K)">Link</button>
+      <button class="btn" id="fmt-list" title="Bullet list">• List</button>
+      <div class="view-switcher" role="group" aria-label="View mode">
+        <button class="btn active" data-view="split">Split</button>
+        <button class="btn" data-view="write">Write</button>
+        <button class="btn" data-view="preview">Preview</button>
+      </div>
+    </div>
+
+    <div id="canvas" class="mode-split">
+      <div id="editor-pane">
+        <textarea id="editor" placeholder="# Start writing…&#10;&#10;Markdown with **bold**, *italic*, `code`, links and lists. Autosaves to this browser." spellcheck="false" aria-label="Markdown editor"></textarea>
+      </div>
+      <div id="preview-pane">
+        <div id="preview" aria-label="Live preview"></div>
+      </div>
+    </div>
+
+    <footer id="statusbar">
+      <span id="stat-words">0 words</span>
+      <span id="stat-chars">0 chars</span>
+      <span id="stat-lines">0 lines</span>
+      <span id="stat-reading">0 min read</span>
+      <span class="saved" id="stat-saved">Saved</span>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" role="status">
+  <span id="toast-text">Note deleted.</span>
+  <button id="toast-undo">Undo</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
