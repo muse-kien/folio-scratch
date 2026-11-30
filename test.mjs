@@ -1,12 +1,8 @@
 // folio-scratch — tests (Node, no dependencies).
 // Run: node test.mjs
-import {
-  escapeHtml,
-  parseMarkdown,
-  computeDocumentStats,
-  filterNotes,
-  applyWrapFormat,
-} from "./logic.js";
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { escapeHtml, parseMarkdown, computeDocumentStats, filterNotes, applyWrapFormat } = require('./logic.js');
 
 let passed = 0;
 let failed = 0;

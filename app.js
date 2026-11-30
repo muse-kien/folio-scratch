@@ -2,12 +2,7 @@
 // UI layer: multi-note sidebar, view modes, formatting shortcuts,
 // debounced localStorage autosave, .md export + drag-and-drop import.
 // Pure logic lives in logic.js; this file owns the DOM and storage.
-import {
-  parseMarkdown,
-  computeDocumentStats,
-  filterNotes,
-  applyWrapFormat,
-} from "./logic.js";
+const { parseMarkdown, computeDocumentStats, filterNotes, applyWrapFormat } = window.FolioScratch;
 
 const STORAGE_KEY = "folio-scratch:v1";
 const SAVE_DEBOUNCE_MS = 300;

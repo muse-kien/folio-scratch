@@ -1,3 +1,14 @@
+/* folio-scratch — pure logic. Shared by the browser UI (classic script, exposes window.FolioScratch) and the Node tests (CommonJS require). No dependencies. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.FolioScratch = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
 // folio-scratch — logic.js
 // Pure, testable logic for the offline Markdown scratchpad.
 // No DOM, no localStorage here: the UI layer (app.js) owns persistence.
@@ -8,7 +19,7 @@
  * inline transform runs, so raw HTML typed into a note can never
  * become markup in the preview.
  */
-export function escapeHtml(raw) {
+function escapeHtml(raw) {
   return String(raw)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -67,7 +78,7 @@ function isFenceStart(line) {
  * unordered + ordered lists, horizontal rules, fenced code blocks.
  * All raw HTML is escaped first, so typed markup can never execute.
  */
-export function parseMarkdown(mdText) {
+function parseMarkdown(mdText) {
   const lines = String(mdText ?? "").replace(/\r\n?/g, "\n").split("\n");
   const blocks = [];
   let i = 0;
@@ -174,7 +185,7 @@ export function parseMarkdown(mdText) {
  * Document statistics: words, characters, lines and an estimated
  * reading time in minutes (200 words per minute, minimum 0).
  */
-export function computeDocumentStats(mdText) {
+function computeDocumentStats(mdText) {
   const text = String(mdText ?? "");
   const lines = text === "" ? 0 : text.replace(/\r\n?/g, "\n").split("\n").length;
   const chars = [...text].length;
@@ -188,7 +199,7 @@ export function computeDocumentStats(mdText) {
  * body, returns matches sorted by updatedAt descending.
  * Notes are { id, title, body, updatedAt }.
  */
-export function filterNotes(notes, query) {
+function filterNotes(notes, query) {
   const q = String(query ?? "").trim().toLowerCase();
   const list = Array.isArray(notes) ? [...notes] : [];
   const matched = q === ""
@@ -208,7 +219,7 @@ export function filterNotes(notes, query) {
  * adjusted selection offsets. If the range is already wrapped with
  * the same pair, it unwraps instead (toggle behaviour).
  */
-export function applyWrapFormat(text, selectionStart, selectionEnd, prefix, suffix) {
+function applyWrapFormat(text, selectionStart, selectionEnd, prefix, suffix) {
   const src = String(text);
   const start = Math.max(0, Math.min(selectionStart, src.length));
   const end = Math.max(start, Math.min(selectionEnd, src.length));
@@ -234,3 +245,6 @@ export function applyWrapFormat(text, selectionStart, selectionEnd, prefix, suff
     selectionEnd: end + prefix.length,
   };
 }
+
+  return { escapeHtml, parseMarkdown, computeDocumentStats, filterNotes, applyWrapFormat };
+});
